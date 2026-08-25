@@ -40,21 +40,42 @@ export const Sidebar = ({
   ];
 
   return (
-    <aside className="w-56 flex-shrink-0 flex flex-col justify-between bg-[#0e1422] border-r border-white/[0.08] p-3.5 z-30 select-none">
+    <aside 
+      className="relative w-56 flex-shrink-0 flex flex-col justify-between bg-[#241528] p-3.5 z-30 select-none border-r border-[#3a2138]"
+      style={{
+        borderRight: '1px solid rgba(255, 200, 160, 0.08)',
+      }}
+    >
+      {/* 1px Gradient Contact-Light Rim on Inner Edge (Ember -> Transparent -> Dusk-Blue) */}
+      <div 
+        className="absolute right-0 top-0 bottom-0 w-[1px] pointer-events-none"
+        style={{
+          background: 'linear-gradient(to bottom, rgba(255, 122, 61, 0.45) 0%, rgba(255, 182, 72, 0.15) 35%, transparent 60%, rgba(108, 139, 255, 0.35) 100%)',
+        }}
+      />
+
       <div>
-        {/* Brand Container */}
+        {/* Brand Container with RTX-Shadow Logo */}
         <div className="flex items-center gap-3 px-3 py-3 mb-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#00f0c4] text-[#0c1017] font-black text-sm tracking-tight shadow-accent-glow">
+          <div 
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-[#170f1a] font-black text-sm tracking-tight rtx-shadow block-hover cursor-pointer"
+            style={{
+              background: 'linear-gradient(135deg, #ffd166 0%, #ff9159 55%, #ff7a3d 100%)',
+              border: '1px solid rgba(255, 209, 102, 0.4)',
+            }}
+          >
             CL
           </div>
           <div>
-            <span className="font-black text-sm tracking-tight text-white block">Clinyes</span>
-            <span className="text-[10px] text-[#64748b] font-mono block">v{currentVersion}</span>
+            <span className="font-black text-sm tracking-tight text-[#fff3e8] block font-sans-ui">Clinyes</span>
+            <span className="text-[8px] text-[#ffb648] font-pixel tracking-widest block mt-0.5">
+              v{currentVersion}
+            </span>
           </div>
         </div>
 
         {/* Navigation Section */}
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -65,32 +86,42 @@ export const Sidebar = ({
                   soundFx.playClick();
                   onTabChange(item.id as TabType);
                 }}
-                className={`group relative flex w-full items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-snappy ${
+                className={`group relative flex w-full items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold block-hover transition-all ${
                   isActive
-                    ? 'bg-[#1b253d] text-white border border-[#00f0c4]/40 shadow-sm'
-                    : 'text-[#94a3b8] hover:bg-[#151d30] hover:text-white'
+                    ? 'bg-[#3a2138] text-[#fff3e8] shadow-md'
+                    : 'text-[#cda3ae] hover:bg-[#2e1a30] hover:text-[#fff3e8]'
                 }`}
+                style={isActive ? {
+                  border: '1px solid rgba(255, 122, 61, 0.30)',
+                  boxShadow: '0 4px 20px -4px rgba(255, 122, 61, 0.20)',
+                } : undefined}
               >
-                {/* Active Indicator Strip */}
+                {/* Active Indicator Left Strip */}
                 {isActive && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-[#00f0c4] glow-subtle-indicator" />
+                  <div 
+                    className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1.5 rounded-r-full"
+                    style={{
+                      backgroundColor: '#ff7a3d',
+                      boxShadow: '0 0 10px 2px rgba(255, 122, 61, 0.7)',
+                    }}
+                  />
                 )}
                 
                 <div className="flex items-center gap-3">
                   <Icon
                     className={`h-4 w-4 transition-colors ${
-                      isActive ? 'text-[#00f0c4]' : 'text-[#64748b] group-hover:text-[#94a3b8]'
+                      isActive ? 'text-[#ff7a3d]' : 'text-[#8a6577] group-hover:text-[#ffb648]'
                     }`}
                   />
-                  <span>{item.label}</span>
+                  <span className="font-sans-ui">{item.label}</span>
                 </div>
 
                 {item.badge && (
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md ${
                       isActive
-                        ? 'bg-[#00f0c4]/20 text-[#00f0c4] font-bold'
-                        : 'bg-[#151d30] text-[#64748b]'
+                        ? 'bg-[#ff7a3d]/20 text-[#ffb648] font-bold border border-[#ff7a3d]/30'
+                        : 'bg-[#2e1a30] text-[#8a6577]'
                     }`}
                   >
                     {item.badge}
@@ -103,16 +134,16 @@ export const Sidebar = ({
 
         {/* Quick Version Downloader Button */}
         {onOpenDownloader && (
-          <div className="mt-4 pt-3 border-t border-white/[0.06]">
+          <div className="mt-4 pt-3 border-t border-[#3a2138]/60">
             <button
               onClick={() => {
                 soundFx.playClick();
                 onOpenDownloader();
               }}
-              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#00f0c4] bg-[#00f0c4]/10 hover:bg-[#00f0c4]/20 border border-[#00f0c4]/30 transition-snappy"
+              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-[#ff7a3d] bg-[#2e1a30] hover:bg-[#3a2138] border border-[#ff7a3d]/30 block-hover shadow-sm transition-all"
             >
-              <Download className="h-4 w-4" />
-              <span>Install Version</span>
+              <Download className="h-4 w-4 text-[#ff7a3d]" />
+              <span className="font-sans-ui">Install Version</span>
             </button>
           </div>
         )}
@@ -124,37 +155,37 @@ export const Sidebar = ({
               soundFx.playClick();
               onOpenGameFolder();
             }}
-            className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#94a3b8] hover:bg-[#151d30] hover:text-white transition-snappy"
+            className="flex w-full items-center gap-2.5 px-3 py-2 rounded-2xl text-xs text-[#cda3ae] hover:bg-[#2e1a30] hover:text-[#fff3e8] block-hover transition-all"
           >
-            <FolderOpen className="h-3.5 w-3.5 text-[#64748b]" />
-            <span>.minecraft folder</span>
+            <FolderOpen className="h-3.5 w-3.5 text-[#8a6577]" />
+            <span className="font-sans-ui">.minecraft folder</span>
           </button>
         </div>
       </div>
 
       {/* Footer Settings & Status */}
-      <div className="space-y-2 pt-3 border-t border-white/[0.08]">
+      <div className="space-y-2 pt-3 border-t border-[#3a2138]/80">
         <button
           onClick={() => {
             soundFx.playClick();
             onOpenSettings();
           }}
-          className="flex w-full items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#94a3b8] hover:bg-[#151d30] hover:text-white transition-snappy group border border-transparent hover:border-white/[0.08]"
+          className="flex w-full items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#cda3ae] hover:bg-[#2e1a30] hover:text-[#fff3e8] block-hover transition-all group"
         >
           <div className="flex items-center gap-2.5">
-            <Settings className="h-4 w-4 text-[#64748b] group-hover:text-[#00f0c4] transition-colors" />
-            <span>Settings</span>
+            <Settings className="h-4 w-4 text-[#8a6577] group-hover:text-[#ff7a3d] transition-colors" />
+            <span className="font-sans-ui">Settings</span>
           </div>
-          <span className="text-[10px] font-mono text-[#64748b]">Java & RAM</span>
+          <span className="text-[10px] font-mono text-[#8a6577]">JVM</span>
         </button>
 
-        {/* Client State */}
-        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#151d30] border border-white/[0.04]">
+        {/* Client State Status Pill */}
+        <div className="flex items-center justify-between px-3 py-2 rounded-2xl bg-[#170f1a] border border-[#3a2138]">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
-            <span className="text-[11px] font-medium text-[#94a3b8]">Ready</span>
+            <span className="h-2 w-2 rounded-full bg-[#6bdb84]" />
+            <span className="text-[11px] font-medium text-[#cda3ae]">Ready</span>
           </div>
-          <span className="text-[10px] font-mono text-[#64748b]">v{currentVersion}</span>
+          <span className="text-[8px] text-[#8a6577] font-pixel">SUNSET</span>
         </div>
       </div>
     </aside>

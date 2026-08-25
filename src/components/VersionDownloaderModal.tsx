@@ -90,29 +90,29 @@ export const VersionDownloaderModal = ({
       {/* Backdrop */}
       <div 
         onClick={onClose}
-        className="absolute inset-0 bg-[#04060a]/85 backdrop-blur-md" 
+        className="absolute inset-0 bg-[#0e0710]/85 backdrop-blur-md" 
       />
 
       {/* Modal Box */}
-      <div className="relative w-full max-w-2xl bg-[#111726] border border-white/[0.12] rounded-3xl p-6 sm:p-7 shadow-2xl z-10 glass-modal animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl glass-modal rounded-[24px] p-6 sm:p-7 shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/[0.07]">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-[#00f0c4]/15 border border-[#00f0c4]/30 flex items-center justify-center text-[#00f0c4] shadow-sm">
+            <div className="h-10 w-10 rounded-2xl bg-[#ff7a3d]/15 border border-[#ff7a3d]/30 flex items-center justify-center text-[#ff7a3d] shadow-sm">
               <Download className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight">
+              <h2 className="text-base font-bold text-[#fff3e8] tracking-tight font-sans-ui">
                 Add Minecraft Profile
               </h2>
-              <p className="text-xs text-[#94a3b8]">
+              <p className="text-xs text-[#cda3ae]">
                 Select Minecraft release and modloader
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="h-8 w-8 rounded-xl bg-[#151d30] border border-white/[0.06] flex items-center justify-center text-[#94a3b8] hover:text-white"
+            className="h-8 w-8 rounded-xl bg-[#241528] border border-white/[0.06] flex items-center justify-center text-[#cda3ae] hover:text-[#fff3e8]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -122,7 +122,7 @@ export const VersionDownloaderModal = ({
         <div className="py-5 space-y-5 max-h-[60vh] overflow-y-auto pr-1">
           {/* Step 1: Version Selector Grid */}
           <div>
-            <label className="text-xs font-semibold text-white block mb-2">
+            <label className="text-xs font-semibold text-[#fff3e8] block mb-2 font-sans-ui">
               1. Choose Minecraft Version
             </label>
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
@@ -130,21 +130,21 @@ export const VersionDownloaderModal = ({
                 <button
                   key={item.version}
                   onClick={() => handleSelectVersion(item.version)}
-                  className={`p-3 rounded-2xl border text-left transition-snappy ${
+                  className={`p-3 rounded-2xl border text-left block-hover transition-all ${
                     selectedVersion === item.version
-                      ? 'bg-[#1b253d] border-[#00f0c4]/60 shadow-sm'
-                      : 'bg-[#151d30] border-white/[0.06] hover:border-white/[0.16]'
+                      ? 'bg-[#3a2138] border-[#ff7a3d]/60 shadow-sm'
+                      : 'bg-[#241528] border-white/[0.06] hover:border-white/[0.16]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-xs text-white">
+                    <span className="font-pixel text-[9px] font-bold text-[#fff3e8]">
                       {item.version}
                     </span>
                     {selectedVersion === item.version && (
-                      <Check className="h-3.5 w-3.5 text-[#00f0c4]" />
+                      <Check className="h-3.5 w-3.5 text-[#ff7a3d]" />
                     )}
                   </div>
-                  <span className="text-[10px] text-[#64748b] block mt-1">
+                  <span className="text-[10px] text-[#8a6577] block mt-1 font-mono">
                     {item.releaseDate}
                   </span>
                 </button>
@@ -154,27 +154,27 @@ export const VersionDownloaderModal = ({
 
           {/* Step 2: Modloader Preset Selection */}
           <div>
-            <label className="text-xs font-semibold text-white block mb-2">
+            <label className="text-xs font-semibold text-[#fff3e8] block mb-2 font-sans-ui">
               2. Select Modloader
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {/* Option 1: Fabric + Sodium */}
               <div
                 onClick={() => handleSelectLoader('Fabric')}
-                className={`p-3.5 rounded-2xl border cursor-pointer transition-snappy ${
+                className={`p-3.5 rounded-2xl border cursor-pointer block-hover transition-all ${
                   selectedLoader === 'Fabric'
-                    ? 'bg-[#1b253d] border-[#00f0c4]/60'
-                    : 'bg-[#151d30] border-white/[0.06] hover:border-white/[0.14]'
+                    ? 'bg-[#3a2138] border-[#ff7a3d]/60'
+                    : 'bg-[#241528] border-white/[0.06]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Zap className="h-4 w-4 text-[#00f0c4]" />
-                    <span className="font-bold text-xs text-white">Fabric + Sodium</span>
+                    <Zap className="h-4 w-4 text-[#ff7a3d]" />
+                    <span className="font-bold text-xs text-[#fff3e8] font-sans-ui">Fabric + Sodium</span>
                   </div>
-                  {selectedLoader === 'Fabric' && <Check className="h-4 w-4 text-[#00f0c4]" />}
+                  {selectedLoader === 'Fabric' && <Check className="h-4 w-4 text-[#ff7a3d]" />}
                 </div>
-                <p className="text-[11px] text-[#94a3b8] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[#cda3ae] mt-1.5 leading-relaxed">
                   Includes Sodium and Iris Shaders for smooth FPS.
                 </p>
               </div>
@@ -182,20 +182,20 @@ export const VersionDownloaderModal = ({
               {/* Option 2: Forge + OptiFine */}
               <div
                 onClick={() => handleSelectLoader('OptiFine')}
-                className={`p-3.5 rounded-2xl border cursor-pointer transition-snappy ${
+                className={`p-3.5 rounded-2xl border cursor-pointer block-hover transition-all ${
                   selectedLoader === 'OptiFine'
-                    ? 'bg-[#1b253d] border-[#f59e0b]/60'
-                    : 'bg-[#151d30] border-white/[0.06] hover:border-white/[0.14]'
+                    ? 'bg-[#3a2138] border-[#ffb648]/60'
+                    : 'bg-[#241528] border-white/[0.06]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-[#f59e0b]" />
-                    <span className="font-bold text-xs text-white">Forge + OptiFine</span>
+                    <Sparkles className="h-4 w-4 text-[#ffb648]" />
+                    <span className="font-bold text-xs text-[#fff3e8] font-sans-ui">Forge + OptiFine</span>
                   </div>
-                  {selectedLoader === 'OptiFine' && <Check className="h-4 w-4 text-[#f59e0b]" />}
+                  {selectedLoader === 'OptiFine' && <Check className="h-4 w-4 text-[#ffb648]" />}
                 </div>
-                <p className="text-[11px] text-[#94a3b8] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[#cda3ae] mt-1.5 leading-relaxed">
                   OptiFine HD Ultra built-in for PvP & shaders.
                 </p>
               </div>
@@ -203,20 +203,20 @@ export const VersionDownloaderModal = ({
               {/* Option 3: Standard Forge */}
               <div
                 onClick={() => handleSelectLoader('Forge')}
-                className={`p-3.5 rounded-2xl border cursor-pointer transition-snappy ${
+                className={`p-3.5 rounded-2xl border cursor-pointer block-hover transition-all ${
                   selectedLoader === 'Forge'
-                    ? 'bg-[#1b253d] border-[#38bdf8]/60'
-                    : 'bg-[#151d30] border-white/[0.06] hover:border-white/[0.14]'
+                    ? 'bg-[#3a2138] border-[#6c8bff]/60'
+                    : 'bg-[#241528] border-white/[0.06]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Cpu className="h-4 w-4 text-[#38bdf8]" />
-                    <span className="font-bold text-xs text-white">Forge</span>
+                    <Cpu className="h-4 w-4 text-[#6c8bff]" />
+                    <span className="font-bold text-xs text-[#fff3e8] font-sans-ui">Forge</span>
                   </div>
-                  {selectedLoader === 'Forge' && <Check className="h-4 w-4 text-[#38bdf8]" />}
+                  {selectedLoader === 'Forge' && <Check className="h-4 w-4 text-[#6c8bff]" />}
                 </div>
-                <p className="text-[11px] text-[#94a3b8] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[#cda3ae] mt-1.5 leading-relaxed">
                   Standard Forge loader for modpacks.
                 </p>
               </div>
@@ -224,20 +224,20 @@ export const VersionDownloaderModal = ({
               {/* Option 4: Clean Vanilla */}
               <div
                 onClick={() => handleSelectLoader('Vanilla')}
-                className={`p-3.5 rounded-2xl border cursor-pointer transition-snappy ${
+                className={`p-3.5 rounded-2xl border cursor-pointer block-hover transition-all ${
                   selectedLoader === 'Vanilla'
-                    ? 'bg-[#1b253d] border-[#22c55e]/60'
-                    : 'bg-[#151d30] border-white/[0.06] hover:border-white/[0.14]'
+                    ? 'bg-[#3a2138] border-[#6bdb84]/60'
+                    : 'bg-[#241528] border-white/[0.06]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-[#22c55e]" />
-                    <span className="font-bold text-xs text-white">Clean Vanilla</span>
+                    <ShieldCheck className="h-4 w-4 text-[#6bdb84]" />
+                    <span className="font-bold text-xs text-[#fff3e8] font-sans-ui">Clean Vanilla</span>
                   </div>
-                  {selectedLoader === 'Vanilla' && <Check className="h-4 w-4 text-[#22c55e]" />}
+                  {selectedLoader === 'Vanilla' && <Check className="h-4 w-4 text-[#6bdb84]" />}
                 </div>
-                <p className="text-[11px] text-[#94a3b8] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[#cda3ae] mt-1.5 leading-relaxed">
                   Official unmodified release client.
                 </p>
               </div>
@@ -247,23 +247,23 @@ export const VersionDownloaderModal = ({
           {/* Step 3: Profile Name & RAM Tuning */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div>
-              <label className="text-xs font-semibold text-white block mb-1.5">
+              <label className="text-xs font-semibold text-[#fff3e8] block mb-1.5 font-sans-ui">
                 Profile Name
               </label>
               <input
                 type="text"
                 value={profileName}
                 onChange={(e) => setProfileName(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-2xl bg-[#151d30] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-[#00f0c4]/50"
+                className="w-full h-10 px-3.5 rounded-2xl bg-[#241528] border border-white/[0.08] text-xs text-[#fff3e8] focus:outline-none focus:border-[#ff7a3d]/50"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-semibold text-white">
+                <label className="text-xs font-semibold text-[#fff3e8] font-sans-ui">
                   Memory Allocation
                 </label>
-                <span className="text-xs font-mono font-bold text-[#00f0c4]">
+                <span className="text-xs font-mono font-bold text-[#ffb648]">
                   {ramAllocation} GB RAM
                 </span>
               </div>
@@ -274,7 +274,7 @@ export const VersionDownloaderModal = ({
                 step={1}
                 value={ramAllocation}
                 onChange={(e) => setRamAllocation(Number(e.target.value))}
-                className="w-full h-2 bg-[#1b253d] rounded-lg appearance-none cursor-pointer accent-[#00f0c4] mt-2"
+                className="w-full h-2 bg-[#170f1a] rounded-lg appearance-none cursor-pointer accent-[#ff7a3d] mt-2"
               />
             </div>
           </div>
@@ -282,22 +282,22 @@ export const VersionDownloaderModal = ({
 
         {/* Footer Actions */}
         <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between">
-          <div className="text-xs text-[#94a3b8]">
-            Target: <strong className="text-white">{currentVersionData.version}</strong> with <strong className="text-white">{selectedLoader}</strong>
+          <div className="text-xs text-[#cda3ae]">
+            Target: <strong className="text-[#fff3e8]">{currentVersionData.version}</strong> with <strong className="text-[#ffb648]">{selectedLoader}</strong>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-[#94a3b8] hover:text-white"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-[#cda3ae] hover:text-[#fff3e8] font-sans-ui"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleInstall}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#00f0c4] hover:bg-[#1cf7ce] active:bg-[#00c9a4] text-[#0c1017] text-xs font-bold shadow-accent-glow transition-snappy"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#ff7a3d] hover:bg-[#ff9159] active:bg-[#f2591f] text-[#170f1a] text-xs font-bold block-hover transition-all font-sans-ui"
             >
               <Download className="h-4 w-4" />
               <span>Create Profile</span>

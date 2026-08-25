@@ -52,14 +52,14 @@ export const ServerBrowser = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-[#111726] border border-white/[0.08] shadow-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-[24px] bg-[#2e1a30] card-rim">
         <div>
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Server className="h-4 w-4 text-[#00f0c4]" />
-            Multiplayer Servers
+          <h2 className="text-base font-bold text-[#fff3e8] flex items-center gap-2 font-sans-ui">
+            <Server className="h-4 w-4 text-[#ff7a3d]" />
+            Multiplayer Server Radar
           </h2>
-          <p className="text-xs text-[#94a3b8] mt-1">
-            Quick-join multiplayer servers and save custom server addresses
+          <p className="text-xs text-[#cda3ae] mt-1">
+            Quick-join multiplayer servers and manage your custom SMP connections
           </p>
         </div>
 
@@ -69,7 +69,10 @@ export const ServerBrowser = ({
               soundFx.playClick();
               setIsAddModalOpen(true);
             }}
-            className="flex items-center gap-2 h-10 px-5 rounded-2xl bg-[#00f0c4] hover:bg-[#1cf7ce] text-[#0c1017] text-xs font-bold transition-snappy shadow-accent-glow"
+            className="flex items-center gap-2 h-10 px-5 rounded-2xl text-[#170f1a] text-xs font-bold block-hover transition-all font-sans-ui"
+            style={{
+              background: 'linear-gradient(135deg, #ffd166 0%, #ff9159 60%, #ff7a3d 100%)',
+            }}
           >
             <Plus className="h-4 w-4" />
             <span>Add Server</span>
@@ -82,24 +85,24 @@ export const ServerBrowser = ({
         {servers.map((s) => (
           <div
             key={s.id}
-            className="flex flex-col justify-between p-5 rounded-3xl bg-[#111726] border border-white/[0.06] hover:bg-[#151d30] hover:border-white/[0.14] transition-snappy shadow-md"
+            className="flex flex-col justify-between p-5 rounded-[22px] bg-[#2e1a30] card-rim block-hover transition-all"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-2xl bg-[#1b253d] border border-white/[0.08] flex items-center justify-center font-bold text-xs text-[#00f0c4] font-mono shadow-sm">
+                <div className="h-11 w-11 rounded-2xl bg-[#241528] border border-white/[0.08] flex items-center justify-center font-bold text-xs text-[#ffb648] font-pixel shadow-sm">
                   {s.iconText}
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{s.name}</h3>
+                  <h3 className="text-sm font-bold text-[#fff3e8] font-sans-ui">{s.name}</h3>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[11px] font-mono text-[#64748b]">{s.address}</span>
+                    <span className="text-[11px] font-mono text-[#8a6577]">{s.address}</span>
                     <button
                       onClick={() => handleCopy(s)}
-                      className="text-[#64748b] hover:text-[#00f0c4] transition-colors"
+                      className="text-[#8a6577] hover:text-[#ff7a3d] transition-colors"
                       title="Copy IP"
                     >
                       {copiedId === s.id ? (
-                        <Check className="h-3.5 w-3.5 text-[#00f0c4]" />
+                        <Check className="h-3.5 w-3.5 text-[#ff7a3d]" />
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
@@ -109,16 +112,16 @@ export const ServerBrowser = ({
               </div>
 
               {/* Ping Badge */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#1b253d] border border-white/[0.06]">
-                <Wifi className="h-3.5 w-3.5 text-[#00f0c4]" />
-                <span className="font-mono text-xs font-bold text-white">{s.ping}ms</span>
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#241528] border border-white/[0.06]">
+                <Wifi className="h-3.5 w-3.5 text-[#6c8bff]" />
+                <span className="font-mono text-xs font-bold text-[#fff3e8]">{s.ping}ms</span>
               </div>
             </div>
 
             {/* Players count & Direct Launch */}
             <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.06]">
-              <div className="flex items-center gap-1.5 text-xs text-[#94a3b8]">
-                <Users className="h-3.5 w-3.5 text-[#64748b]" />
+              <div className="flex items-center gap-1.5 text-xs text-[#cda3ae]">
+                <Users className="h-3.5 w-3.5 text-[#8a6577]" />
                 <span className="font-mono text-[11px]">{s.players}</span>
               </div>
 
@@ -127,7 +130,7 @@ export const ServerBrowser = ({
                   soundFx.playLaunch();
                   onDirectLaunch(s.address);
                 }}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#00f0c4]/15 hover:bg-[#00f0c4]/25 text-[#00f0c4] border border-[#00f0c4]/30 text-xs font-bold transition-snappy"
+                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#ff7a3d]/15 hover:bg-[#ff7a3d]/25 text-[#ffb648] border border-[#ff7a3d]/30 text-xs font-bold block-hover transition-all"
               >
                 <Play className="h-3 w-3 fill-current" />
                 <span>Join Server</span>
@@ -142,17 +145,17 @@ export const ServerBrowser = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div 
             onClick={() => setIsAddModalOpen(false)}
-            className="absolute inset-0 bg-[#04060a]/85 backdrop-blur-md"
+            className="absolute inset-0 bg-[#0e0710]/80 backdrop-blur-md"
           />
-          <div className="relative w-full max-w-md bg-[#111726] border border-white/[0.12] rounded-3xl p-6 shadow-2xl z-10 glass-modal space-y-4">
+          <div className="relative w-full max-w-md glass-modal rounded-[24px] p-6 shadow-2xl z-10 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Server className="h-4 w-4 text-[#00f0c4]" />
-                Add Custom Minecraft Server
+              <h3 className="text-sm font-bold text-[#fff3e8] flex items-center gap-2 font-sans-ui">
+                <Server className="h-4 w-4 text-[#ff7a3d]" />
+                Add Minecraft Server
               </h3>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="h-6 w-6 rounded flex items-center justify-center text-[#94a3b8] hover:text-white"
+                className="h-6 w-6 rounded flex items-center justify-center text-[#cda3ae] hover:text-[#fff3e8]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -160,24 +163,24 @@ export const ServerBrowser = ({
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-white block mb-1">Server Name</label>
+                <label className="text-xs font-semibold text-[#cda3ae] block mb-1">Server Name</label>
                 <input
                   type="text"
-                  placeholder="e.g. My Private SMP"
+                  placeholder="e.g. My Survival SMP"
                   value={serverName}
                   onChange={(e) => setServerName(e.target.value)}
-                  className="w-full h-9 px-3 rounded-xl bg-[#151d30] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-[#00f0c4]/50"
+                  className="w-full h-9 px-3 rounded-xl bg-[#241528] border border-white/[0.08] text-xs text-[#fff3e8] focus:outline-none focus:border-[#ff7a3d]/50"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-white block mb-1">Server Address (IP or Hostname)</label>
+                <label className="text-xs font-semibold text-[#cda3ae] block mb-1">Server Address</label>
                 <input
                   type="text"
                   placeholder="e.g. play.myserver.net"
                   value={serverAddress}
                   onChange={(e) => setServerAddress(e.target.value)}
-                  className="w-full h-9 px-3 rounded-xl bg-[#151d30] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-[#00f0c4]/50 font-mono"
+                  className="w-full h-9 px-3 rounded-xl bg-[#241528] border border-white/[0.08] text-xs text-[#fff3e8] focus:outline-none focus:border-[#ff7a3d]/50 font-mono"
                 />
               </div>
             </div>
@@ -185,15 +188,15 @@ export const ServerBrowser = ({
             <div className="flex justify-end gap-2 pt-3 border-t border-white/[0.06]">
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs text-[#94a3b8] hover:text-white"
+                className="px-4 py-2 rounded-xl text-xs text-[#cda3ae] hover:text-[#fff3e8]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleCreateServer}
-                className="px-5 py-2 rounded-xl bg-[#00f0c4] text-[#0c1017] font-bold text-xs shadow-accent-glow hover:bg-[#1cf7ce] transition-snappy"
+                className="px-5 py-2 rounded-xl bg-[#ff7a3d] text-[#170f1a] font-bold text-xs hover:bg-[#ff9159] block-hover transition-all font-sans-ui"
               >
-                Add Server
+                Save Server
               </button>
             </div>
           </div>

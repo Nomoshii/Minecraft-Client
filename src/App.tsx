@@ -288,7 +288,7 @@ export function App() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-[#0b0f17] text-[#f8fafc] overflow-hidden font-sans relative">
+    <div className="flex flex-col h-screen w-screen bg-[#170f1a] text-[#fff3e8] overflow-hidden font-sans relative">
       {/* Atmospheric Background */}
       <AtmosphericBackground activeTab={activeTab} />
 

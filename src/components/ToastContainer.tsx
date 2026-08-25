@@ -16,23 +16,23 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismis
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#12151b] border border-white/[0.12] shadow-2xl glass-modal animate-in slide-in-from-bottom-2 fade-in duration-200"
+            className="pointer-events-auto flex items-start justify-between gap-3 p-3.5 rounded-[18px] glass-modal shadow-2xl animate-in slide-in-from-bottom-2 fade-in duration-200"
           >
             <div className="flex items-start gap-2.5">
-              {toast.type === 'success' && <CheckCircle2 className="h-4 w-4 text-[#00d2b4] mt-0.5 flex-shrink-0" />}
-              {toast.type === 'info' && <Info className="h-4 w-4 text-[#3b9eff] mt-0.5 flex-shrink-0" />}
-              {toast.type === 'warning' && <AlertCircle className="h-4 w-4 text-[#f59e0b] mt-0.5 flex-shrink-0" />}
-              {toast.type === 'error' && <XCircle className="h-4 w-4 text-[#ef4444] mt-0.5 flex-shrink-0" />}
+              {toast.type === 'success' && <CheckCircle2 className="h-4 w-4 text-[#6bdb84] mt-0.5 flex-shrink-0" />}
+              {toast.type === 'info' && <Info className="h-4 w-4 text-[#ff7a3d] mt-0.5 flex-shrink-0" />}
+              {toast.type === 'warning' && <AlertCircle className="h-4 w-4 text-[#ffb648] mt-0.5 flex-shrink-0" />}
+              {toast.type === 'error' && <XCircle className="h-4 w-4 text-[#ff5757] mt-0.5 flex-shrink-0" />}
 
               <div>
-                <h4 className="text-xs font-bold text-white">{toast.title}</h4>
-                <p className="text-[11px] text-[#9aa4b5] mt-0.5 leading-tight">{toast.message}</p>
+                <h4 className="text-xs font-bold text-[#fff3e8] font-sans-ui">{toast.title}</h4>
+                <p className="text-[11px] text-[#cda3ae] mt-0.5 leading-tight">{toast.message}</p>
               </div>
             </div>
 
             <button
               onClick={() => onDismiss(toast.id)}
-              className="text-[#5e687a] hover:text-white transition-colors"
+              className="text-[#8a6577] hover:text-[#fff3e8] transition-colors"
             >
               <X className="h-3.5 w-3.5" />
             </button>

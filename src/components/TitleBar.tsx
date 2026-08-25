@@ -42,22 +42,23 @@ export const TitleBar = ({ activeProfileName = 'Fabric 1.21.1', onMinimize, onMa
 
   return (
     <div 
-      className="h-9 w-full bg-[#0c1017] border-b border-white/[0.08] flex items-center justify-between px-3 select-none z-50"
+      className="h-8 w-full bg-[#170f1a] border-b border-white/[0.06] flex items-center justify-between px-3 select-none z-50"
       style={{ WebkitAppRegion: 'drag' } as any}
     >
       {/* Left Logo */}
-      <div className="flex items-center gap-2.5" style={{ WebkitAppRegion: 'no-drag' } as any}>
-        <div className="flex items-center gap-1.5">
-          <div className="h-3 w-3 rounded-full bg-[#00f0c4] flex items-center justify-center shadow-sm">
-            <div className="h-1.5 w-1.5 rounded-full bg-[#0c1017]" />
-          </div>
-          <span className="text-xs font-bold tracking-tight text-white">Clinyes</span>
-        </div>
+      <div className="flex items-center gap-2" style={{ WebkitAppRegion: 'no-drag' } as any}>
+        <div 
+          className="h-3 w-3 rounded-md shadow-sm"
+          style={{
+            background: 'linear-gradient(135deg, #ffd166 0%, #ff7a3d 100%)',
+          }}
+        />
+        <span className="text-[11px] font-extrabold tracking-wide text-[#fff3e8] font-sans-ui">Clinyes</span>
       </div>
 
       {/* Center Breadcrumb */}
       <div className="flex-1 h-full flex items-center justify-center pointer-events-none">
-        <span className="text-[11px] text-[#64748b] font-medium">
+        <span className="text-[10px] text-[#8a6577] font-medium font-sans-ui">
           {activeProfileName}
         </span>
       </div>
@@ -66,24 +67,24 @@ export const TitleBar = ({ activeProfileName = 'Fabric 1.21.1', onMinimize, onMa
       <div className="flex items-center gap-0.5" style={{ WebkitAppRegion: 'no-drag' } as any}>
         <button
           onClick={handleMinimize}
-          className="h-6 w-8 rounded flex items-center justify-center text-[#94a3b8] hover:bg-white/[0.08] hover:text-white transition-colors"
+          className="h-5 w-7 rounded flex items-center justify-center text-[#8a6577] hover:bg-[#241528] hover:text-[#fff3e8] transition-colors"
           title="Minimize"
         >
-          <Minus className="h-3 w-3" />
+          <Minus className="h-2.5 w-2.5" />
         </button>
         <button
           onClick={handleMaximize}
-          className="h-6 w-8 rounded flex items-center justify-center text-[#94a3b8] hover:bg-white/[0.08] hover:text-white transition-colors"
+          className="h-5 w-7 rounded flex items-center justify-center text-[#8a6577] hover:bg-[#241528] hover:text-[#fff3e8] transition-colors"
           title="Maximize"
         >
-          <Square className="h-2.5 w-2.5" />
+          <Square className="h-2 w-2" />
         </button>
         <button
           onClick={handleClose}
-          className="h-6 w-8 rounded flex items-center justify-center text-[#94a3b8] hover:bg-[#ef4444] hover:text-white transition-colors"
+          className="h-5 w-7 rounded flex items-center justify-center text-[#8a6577] hover:bg-[#ff5757] hover:text-[#170f1a] transition-colors"
           title="Close"
         >
-          <X className="h-3 w-3" />
+          <X className="h-2.5 w-2.5" />
         </button>
       </div>
     </div>

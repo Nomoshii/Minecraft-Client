@@ -4,7 +4,8 @@ import {
   Square, 
   ChevronRight,
   CheckCircle2,
-  Download
+  Download,
+  Flame
 } from 'lucide-react';
 import type { LaunchStage, Profile } from '../types/launcher';
 import { soundFx } from '../utils/audio';
@@ -60,26 +61,37 @@ export const HeroLaunchCard = ({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-[#111726] border border-white/[0.08] p-6 sm:p-8 transition-all duration-200 shadow-xl">
-      {/* Subtle Cyan Gradient Mesh */}
+    <div className="relative overflow-hidden rounded-[24px] bg-[#2e1a30]/95 card-rim-warm rtx-shadow-lg p-6 sm:p-8 transition-all duration-200">
+      {/* Warm Sunset Key-Light Bloom */}
       <div 
-        className="absolute -top-16 -right-16 w-80 h-80 rounded-full opacity-15 blur-3xl pointer-events-none"
+        className="absolute -top-16 -right-16 w-80 h-80 rounded-full opacity-35 blur-3xl pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(0, 240, 196, 0.4) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255, 122, 61, 0.45) 0%, rgba(255, 182, 72, 0.15) 50%, transparent 75%)',
         }}
       />
 
-      <div className="relative z-10 flex flex-col justify-between min-h-[200px]">
-        {/* Top Badges & Actions */}
+      <div className="relative z-10 flex flex-col justify-between min-h-[210px]">
+        {/* Top Eyebrow Badges & Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#00f0c4]/15 text-[#00f0c4] border border-[#00f0c4]/30">
-              {profile.loader} {profile.gameVersion}
+            {/* Pixel Font Eyebrow Tag for Version */}
+            <span 
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[9px] font-pixel text-[#ffd166] border border-[#ff7a3d]/40 shadow-sm"
+              style={{
+                background: 'linear-gradient(135deg, rgba(255, 122, 61, 0.22) 0%, rgba(46, 26, 48, 0.8) 100%)',
+              }}
+            >
+              <Flame className="h-3 w-3 text-[#ff7a3d]" />
+              {profile.loader.toUpperCase()} {profile.gameVersion}
             </span>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono text-[#94a3b8] bg-[#1b253d] border border-white/[0.06]">
+
+            {/* RAM Chip */}
+            <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-[11px] font-mono text-[#cda3ae] bg-[#241528] border border-white/[0.06]">
               {profile.ramGb} GB RAM
             </span>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono text-[#94a3b8] bg-[#1b253d] border border-white/[0.06]">
+
+            {/* Mod Count Chip */}
+            <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-[11px] font-mono text-[#cda3ae] bg-[#241528] border border-white/[0.06]">
               {profile.modCount} mods
             </span>
           </div>
@@ -91,7 +103,7 @@ export const HeroLaunchCard = ({
                   soundFx.playClick();
                   onOpenDownloader();
                 }}
-                className="flex items-center gap-1.5 text-xs font-semibold text-[#00f0c4] hover:underline"
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#ffb648] hover:text-[#ffd166] hover:underline block-hover"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Install Version</span>
@@ -102,7 +114,7 @@ export const HeroLaunchCard = ({
                 soundFx.playClick();
                 onOpenProfiles();
               }}
-              className="flex items-center gap-1 text-xs font-semibold text-[#94a3b8] hover:text-white transition-colors"
+              className="flex items-center gap-1 text-xs font-semibold text-[#cda3ae] hover:text-[#fff3e8] block-hover transition-colors"
             >
               <span>Profiles</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -111,33 +123,33 @@ export const HeroLaunchCard = ({
         </div>
 
         {/* Profile Headline */}
-        <div className="my-4">
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+        <div className="my-5">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#fff3e8] tracking-tight font-sans-ui leading-tight">
             {profile.name}
           </h1>
-          <p className="text-xs text-[#94a3b8] mt-1 font-mono">
+          <p className="text-xs text-[#cda3ae] mt-1.5 font-mono">
             {profile.loader} Loader {profile.loaderVersion} • Java 21 • Last played: {profile.lastPlayed}
           </p>
         </div>
 
         {/* Bottom Actions: Launch Controls & Progress */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/[0.06]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
           <div className="flex items-center gap-3 text-xs">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#151d30] border border-white/[0.06] text-[#94a3b8]">
-              <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
-              <span className="font-medium text-white">Client Ready</span>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#241528] border border-white/[0.06] text-[#cda3ae]">
+              <span className="h-2 w-2 rounded-full bg-[#6bdb84]" />
+              <span className="font-medium text-[#fff3e8]">Client Ready</span>
             </div>
           </div>
 
-          {/* Launch Control CTA / Effect Progress Bar */}
+          {/* Launch Control CTA */}
           <div className="w-full sm:w-auto flex items-center justify-end gap-3">
             {isLaunching && (
-              <div className="w-full sm:w-80 space-y-2 p-3 rounded-2xl bg-[#151d30] border border-[#00f0c4]/30 shadow-lg">
+              <div className="w-full sm:w-80 space-y-2 p-3.5 rounded-2xl bg-[#241528] border border-[#ff7a3d]/40 shadow-lg">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#00f0c4] font-bold flex items-center gap-1.5">
-                    <RotateCcw className="h-3.5 w-3.5 animate-spin text-[#00f0c4]" /> {getStageTitle()}
+                  <span className="text-[#ffb648] font-bold flex items-center gap-1.5">
+                    <RotateCcw className="h-3.5 w-3.5 animate-spin text-[#ff7a3d]" /> {getStageTitle()}
                   </span>
-                  <span className="text-white font-mono font-bold">{progress}%</span>
+                  <span className="text-[#fff3e8] font-mono font-bold">{progress}%</span>
                 </div>
 
                 {/* Progress Bar */}
@@ -147,21 +159,21 @@ export const HeroLaunchCard = ({
                       key={step}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         getStageStep() >= step
-                          ? 'bg-[#00f0c4] glow-subtle-indicator'
-                          : 'bg-[#253252]'
+                          ? 'bg-[#ff7a3d] shadow-[0_0_8px_#ff7a3d]'
+                          : 'bg-[#3a2138]'
                       }`}
                     />
                   ))}
                 </div>
 
-                <div className="flex justify-between items-center text-[10px] text-[#94a3b8] pt-0.5">
+                <div className="flex justify-between items-center text-[10px] text-[#cda3ae] pt-0.5">
                   <span>Step {getStageStep()} of 4</span>
                   <button
                     onClick={() => {
                       soundFx.playClick();
                       onCancel();
                     }}
-                    className="text-[#ef4444] font-semibold hover:underline"
+                    className="text-[#ff5757] font-semibold hover:underline"
                   >
                     Cancel
                   </button>
@@ -171,16 +183,16 @@ export const HeroLaunchCard = ({
 
             {isRunning && (
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#151d30] border border-[#22c55e]/30 text-xs">
-                  <CheckCircle2 className="h-4 w-4 text-[#22c55e]" />
-                  <span className="font-bold text-white">Playing Minecraft</span>
+                <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#241528] border border-[#6bdb84]/30 text-xs">
+                  <CheckCircle2 className="h-4 w-4 text-[#6bdb84]" />
+                  <span className="font-bold text-[#fff3e8]">Minecraft Running</span>
                 </div>
                 <button
                   onClick={() => {
                     soundFx.playClick();
                     onCancel();
                   }}
-                  className="flex items-center gap-1.5 h-11 px-5 rounded-xl bg-[#ef4444]/15 hover:bg-[#ef4444]/25 text-[#ef4444] border border-[#ef4444]/30 font-bold text-xs transition-snappy"
+                  className="flex items-center gap-1.5 h-11 px-5 rounded-2xl bg-[#ff5757]/15 hover:bg-[#ff5757]/25 text-[#ff5757] border border-[#ff5757]/30 font-bold text-xs block-hover transition-all"
                 >
                   <Square className="h-3.5 w-3.5 fill-current" />
                   <span>Quit Game</span>
@@ -194,7 +206,11 @@ export const HeroLaunchCard = ({
                   soundFx.playLaunch();
                   onLaunch();
                 }}
-                className="group relative flex items-center justify-center gap-2.5 h-12 px-9 rounded-2xl bg-[#00f0c4] hover:bg-[#1cf7ce] active:bg-[#00c9a4] text-[#0c1017] font-black text-xs tracking-wider uppercase transition-snappy glow-accent-md hover:glow-accent-lg active:scale-[0.985] cursor-pointer shadow-xl"
+                className="group relative flex items-center justify-center gap-3 h-13 px-10 rounded-2xl text-[#170f1a] font-black text-xs tracking-widest uppercase transition-all block-hover torch-flicker shimmer-sweep cursor-pointer"
+                style={{
+                  background: 'linear-gradient(135deg, #ffd166 0%, #ff9159 50%, #ff7a3d 100%)',
+                  border: '1px solid rgba(255, 209, 102, 0.6)',
+                }}
               >
                 <Play className="h-4 w-4 fill-current transition-transform group-hover:translate-x-0.5" />
                 <span>Launch Game</span>

@@ -25,17 +25,19 @@ export const StatCards = ({
       {servers.slice(0, 2).map((srv) => (
         <div
           key={srv.id}
-          className="flex items-center justify-between p-4 rounded-2xl bg-[#111726] border border-white/[0.08] hover:border-white/[0.16] transition-snappy group shadow-md"
+          className="flex items-center justify-between p-4 rounded-[20px] bg-[#2e1a30] card-rim block-hover transition-all group"
         >
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#1b253d] border border-white/[0.08] flex items-center justify-center font-black text-xs text-[#00f0c4]">
+            <div 
+              className="h-10 w-10 rounded-xl bg-[#241528] border border-white/[0.08] flex items-center justify-center font-bold text-xs text-[#ffb648] font-pixel"
+            >
               {srv.iconText}
             </div>
             <div>
-              <span className="text-xs font-bold text-white block leading-snug">
+              <span className="text-xs font-bold text-[#fff3e8] block leading-snug font-sans-ui">
                 {srv.name}
               </span>
-              <span className="text-[10px] font-mono text-[#64748b] block">
+              <span className="text-[10px] font-mono text-[#8a6577] block">
                 {srv.address}
               </span>
             </div>
@@ -47,7 +49,7 @@ export const StatCards = ({
                 soundFx.playClick();
                 if (onDirectLaunchServer) onDirectLaunchServer(srv.address);
               }}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#00f0c4]/15 hover:bg-[#00f0c4]/25 text-[#00f0c4] border border-[#00f0c4]/30 text-xs font-bold transition-snappy"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ff7a3d]/15 hover:bg-[#ff7a3d]/25 text-[#ffb648] border border-[#ff7a3d]/30 text-xs font-bold block-hover transition-all"
             >
               <span>Join</span>
               <ExternalLink className="h-3 w-3" />
@@ -57,9 +59,9 @@ export const StatCards = ({
       ))}
 
       {/* Fast Directory Shortcuts */}
-      <div className="p-3.5 rounded-2xl bg-[#111726] border border-white/[0.08] shadow-md">
-        <div className="text-[10px] font-mono text-[#64748b] uppercase tracking-wider mb-2.5 px-1">
-          Quick Shortcuts
+      <div className="p-4 rounded-[20px] bg-[#2e1a30] card-rim">
+        <div className="text-[9px] font-pixel text-[#8a6577] tracking-wider mb-3 px-1">
+          FAST SHORTCUTS
         </div>
         <div className="grid grid-cols-3 gap-2">
           <button
@@ -67,10 +69,10 @@ export const StatCards = ({
               soundFx.playClick();
               if (onOpenFolder) onOpenFolder('game');
             }}
-            className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl bg-[#151d30] hover:bg-[#1b253d] border border-white/[0.04] hover:border-white/[0.1] text-[#94a3b8] hover:text-white transition-snappy text-[10px]"
+            className="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-[#241528] hover:bg-[#3a2138] border border-white/[0.04] text-[#cda3ae] hover:text-[#fff3e8] block-hover transition-all text-[10px]"
           >
-            <FolderOpen className="h-4 w-4 text-[#00f0c4]" />
-            <span>.minecraft</span>
+            <FolderOpen className="h-4 w-4 text-[#ff7a3d]" />
+            <span className="font-sans-ui font-medium">.minecraft</span>
           </button>
 
           <button
@@ -78,10 +80,10 @@ export const StatCards = ({
               soundFx.playClick();
               onOpenMods();
             }}
-            className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl bg-[#151d30] hover:bg-[#1b253d] border border-white/[0.04] hover:border-white/[0.1] text-[#94a3b8] hover:text-white transition-snappy text-[10px]"
+            className="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-[#241528] hover:bg-[#3a2138] border border-white/[0.04] text-[#cda3ae] hover:text-[#fff3e8] block-hover transition-all text-[10px]"
           >
-            <Sparkles className="h-4 w-4 text-[#38bdf8]" />
-            <span>Mods</span>
+            <Sparkles className="h-4 w-4 text-[#6c8bff]" />
+            <span className="font-sans-ui font-medium">Mods</span>
           </button>
 
           <button
@@ -89,10 +91,10 @@ export const StatCards = ({
               soundFx.playClick();
               if (onOpenFolder) onOpenFolder('screenshots');
             }}
-            className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl bg-[#151d30] hover:bg-[#1b253d] border border-white/[0.04] hover:border-white/[0.1] text-[#94a3b8] hover:text-white transition-snappy text-[10px]"
+            className="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-[#241528] hover:bg-[#3a2138] border border-white/[0.04] text-[#cda3ae] hover:text-[#fff3e8] block-hover transition-all text-[10px]"
           >
-            <Image className="h-4 w-4 text-[#f59e0b]" />
-            <span>Screenshots</span>
+            <Image className="h-4 w-4 text-[#ffb648]" />
+            <span className="font-sans-ui font-medium">Screenshots</span>
           </button>
         </div>
       </div>
