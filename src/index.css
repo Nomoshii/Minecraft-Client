@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Modern Midnight Slate Palette */
+    --canvas-base: #0c1017;
+    --canvas-surface: #111726;
+    --canvas-card: #151d30;
+    --canvas-card-hover: #1b253d;
+    --canvas-subtle: #212c47;
+    
+    /* Precision Neon & Accent Colors */
+    --accent-teal: #00f0c4;
+    --accent-teal-hover: #1cf7ce;
+    --accent-blue: #38bdf8;
+    --accent-sunset: #f97316;
+    --accent-amber: #f59e0b;
+    --accent-green: #22c55e;
+    --accent-purple: #a855f7;
+
+    /* Text & Border */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-highlight: rgba(0, 240, 196, 0.25);
+  }
+
+  body {
+    background-color: var(--canvas-base);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+    overflow: hidden;
+  }
+}
+
+/* Custom Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(12, 16, 23, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 196, 0.35);
+}
+
+/* Modern Card Rim with Crisp Cyan/Slate Highlight */
+.card-rim {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  box-shadow: 
+    0 1px 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 32px -4px rgba(0, 0, 0, 0.5);
+}
+
+.card-rim-warm {
+  border-top: 1px solid rgba(0, 240, 196, 0.25);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    0 1px 1px 0 rgba(0, 240, 196, 0.12) inset,
+    0 16px 40px -4px rgba(0, 0, 0, 0.6),
+    0 0 35px -10px rgba(0, 240, 196, 0.1);
+}
+
+.card-rim-accent {
+  border-top: 1px solid rgba(56, 189, 248, 0.3);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    0 1px 1px 0 rgba(56, 189, 248, 0.15) inset,
+    0 16px 40px -4px rgba(0, 0, 0, 0.6),
+    0 0 30px -10px rgba(56, 189, 248, 0.12);
+}
+
+/* Glass Modal */
+.glass-modal {
+  background: rgba(17, 23, 38, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Subtle Glow Utilities */
+.shadow-accent-glow {
+  box-shadow: 0 0 20px -3px rgba(0, 240, 196, 0.4);
+}
+
+.shadow-accent-blue {
+  box-shadow: 0 0 20px -3px rgba(56, 189, 248, 0.4);
+}
+
+.glow-accent-sm {
+  box-shadow: 0 0 12px rgba(0, 240, 196, 0.3);
+}
+
+.glow-accent-md {
+  box-shadow: 0 0 24px rgba(0, 240, 196, 0.45);
+}
+
+.glow-accent-lg {
+  box-shadow: 0 0 36px rgba(0, 240, 196, 0.65);
+}
+
+.glow-subtle-indicator {
+  box-shadow: 0 0 10px rgba(0, 240, 196, 0.6);
+}
+
+.transition-snappy {
+  transition: all 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
