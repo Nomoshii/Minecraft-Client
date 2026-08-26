@@ -3,10 +3,6 @@ class SoundSynthesizer {
   private ctx: AudioContext | null = null;
   private enabled: boolean = true;
 
-  constructor() {
-    // AudioContext will be initialized on first user interaction
-  }
-
   public setEnabled(enabled: boolean) {
     this.enabled = enabled;
   }
@@ -46,7 +42,7 @@ class SoundSynthesizer {
 
       osc.start();
       osc.stop(ctx.currentTime + 0.04);
-    } catch (e) {
+    } catch {
       // Ignore audio failure
     }
   }
@@ -75,7 +71,9 @@ class SoundSynthesizer {
 
       osc.start();
       osc.stop(ctx.currentTime + 0.06);
-    } catch (e) {}
+    } catch {
+      // Ignore audio failure
+    }
   }
 
   // Launch CTA trigger sound
@@ -108,7 +106,64 @@ class SoundSynthesizer {
       osc2.start(now + 0.05);
       osc1.stop(now + 0.25);
       osc2.stop(now + 0.25);
-    } catch (e) {}
+    } catch {
+      // Ignore audio failure
+    }
+  }
+
+  // Soft failure / error notification tone
+  public playError() {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.15);
+
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } catch {
+      // Ignore audio failure
+    }
+  }
+
+  // Positive success chime
+  public playSuccess() {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+      osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.28);
+    } catch {
+      // Ignore audio failure
+    }
   }
 }
 

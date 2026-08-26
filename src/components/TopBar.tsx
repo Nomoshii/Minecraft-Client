@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { 
   Search, 
-  Bell, 
   Volume2, 
   VolumeX, 
   ChevronDown, 
   Check, 
-  User, 
-  Download,
-  Edit2
+  Activity,
+  ShieldCheck,
+  Zap,
+  Flame,
+  Shirt,
+  Plus
 } from 'lucide-react';
-import type { Profile } from '../types/launcher';
+import type { Profile, UserAccount } from '../types/launcher';
 import { soundFx } from '../utils/audio';
 
 interface TopBarProps {
@@ -21,7 +23,13 @@ interface TopBarProps {
   profiles: Profile[];
   onSelectProfile: (profile: Profile) => void;
   onOpenDownloader?: () => void;
-  unreadToastsCount: number;
+  onOpenDeepDebug?: () => void;
+  onOpenAccountManager?: () => void;
+  onOpenLunarMenu?: () => void;
+  onOpenSkins?: () => void;
+  onOpenNewInstance?: () => void;
+  activeAccount?: UserAccount;
+  unreadToastsCount?: number;
 }
 
 export const TopBar = ({
@@ -31,21 +39,20 @@ export const TopBar = ({
   activeProfile,
   profiles,
   onSelectProfile,
-  onOpenDownloader,
-  unreadToastsCount,
+  onOpenDownloader: _onOpenDownloader,
+  onOpenDeepDebug,
+  onOpenAccountManager,
+  onOpenLunarMenu,
+  onOpenSkins,
+  onOpenNewInstance,
+  activeAccount,
+  unreadToastsCount: _unreadToastsCount,
 }: TopBarProps) => {
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
-  const [playerName, setPlayerName] = useState('Player');
-  const [isEditingName, setIsEditingName] = useState(false);
-  const [tempName, setTempName] = useState('Player');
 
-  const handleSaveName = () => {
-    if (tempName.trim()) {
-      setPlayerName(tempName.trim());
-    }
-    setIsEditingName(false);
-  };
+  const currentUsername = activeAccount?.username || 'Player';
+  const isMicrosoft = activeAccount?.type === 'microsoft';
+  const avatarUrl = activeAccount?.avatarUrl || `https://minotar.net/helm/${currentUsername}/64.png`;
 
   return (
     <header 
@@ -61,53 +68,53 @@ export const TopBar = ({
             soundFx.playClick();
             onOpenSearch();
           }}
-          className="flex items-center gap-3 h-9 w-64 sm:w-72 px-3.5 rounded-2xl bg-[#2e1a30] border border-white/[0.08] text-[#8a6577] hover:border-[#ff7a3d]/40 hover:text-[#cda3ae] block-hover transition-all text-left"
+          className="flex items-center gap-3 h-9 w-60 sm:w-64 px-3.5 rounded-2xl bg-[#2e1a30] border border-white/[0.08] text-[#8a6577] hover:border-[#ff7a3d]/40 hover:text-[#cda3ae] block-hover transition-all text-left"
         >
           <Search className="h-4 w-4 text-[#8a6577] group-hover:text-[#ff7a3d] transition-colors" />
-          <span className="text-xs flex-1 font-sans-ui">Search versions, mods...</span>
-          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[9px] font-mono rounded bg-[#241528] text-[#8a6577] border border-white/[0.06]">
+          <span className="text-xs flex-1 font-sans-ui truncate">Search mods, instances...</span>
+          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[#241528] text-[9px] font-mono text-[#8a6577] border border-white/[0.06]">
             Ctrl+K
           </kbd>
         </button>
 
-        {/* Quick Profile Dropdown Chip */}
+        {/* Global Quick Version Dropdown */}
         <div className="relative">
           <button
             onClick={() => {
               soundFx.playClick();
               setIsProfileMenuOpen(!isProfileMenuOpen);
-              setIsAccountMenuOpen(false);
             }}
-            className="flex items-center gap-2 h-9 px-3.5 rounded-2xl bg-[#2e1a30] border border-white/[0.08] hover:border-[#ff7a3d]/30 block-hover transition-all text-xs text-[#cda3ae]"
+            className="flex items-center gap-2 h-9 px-3.5 rounded-2xl bg-[#2e1a30] border border-white/[0.08] text-xs font-bold text-[#fff3e8] hover:border-[#ff7a3d]/40 block-hover transition-all font-sans-ui"
           >
-            <span className="font-bold text-[#fff3e8] truncate max-w-[150px] font-sans-ui">
-              {activeProfile.name}
-            </span>
-            <span className="text-[8px] font-pixel px-1.5 py-0.5 rounded bg-[#3a2138] text-[#ffb648]">
+            <span className="max-w-[120px] truncate">{activeProfile.name}</span>
+            <span className="text-[10px] font-mono text-[#ffb648] px-1.5 py-0.2 rounded bg-[#ff7a3d]/10 border border-[#ff7a3d]/30">
               {activeProfile.gameVersion}
             </span>
-            <ChevronDown className="h-3 w-3 text-[#8a6577]" />
+            <ChevronDown className={`h-3 w-3 text-[#8a6577] transition-transform ${isProfileMenuOpen ? 'rotate-180' : ''}`} />
           </button>
 
           {isProfileMenuOpen && (
-            <div className="absolute left-0 top-11 w-72 rounded-[22px] glass-modal p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100">
-              <div className="flex items-center justify-between px-3 py-1.5 text-[8px] font-pixel text-[#8a6577] uppercase tracking-wider">
-                <span>PROFILES</span>
-                {onOpenDownloader && (
+            <div className="absolute left-0 top-11 w-64 rounded-[22px] glass-modal p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100 space-y-1">
+              <div className="flex items-center justify-between px-3 py-1.5">
+                <span className="text-[8px] font-pixel text-[#ffb648] tracking-wider uppercase">
+                  GAME INSTANCES
+                </span>
+                {onOpenNewInstance && (
                   <button
                     onClick={() => {
                       soundFx.playClick();
                       setIsProfileMenuOpen(false);
-                      onOpenDownloader();
+                      onOpenNewInstance();
                     }}
-                    className="text-[#ff7a3d] hover:underline flex items-center gap-1 font-sans font-bold text-[10px]"
+                    className="text-[9px] font-mono text-[#ff7a3d] hover:underline flex items-center gap-1"
                   >
-                    <Download className="h-2.5 w-2.5" /> + Version
+                    <Plus className="h-3 w-3" /> New
                   </button>
                 )}
               </div>
-              <div className="space-y-1">
-                {profiles.map((p) => (
+              {profiles.map((p) => {
+                const isSelected = p.id === activeProfile.id;
+                return (
                   <button
                     key={p.id}
                     onClick={() => {
@@ -115,29 +122,72 @@ export const TopBar = ({
                       onSelectProfile(p);
                       setIsProfileMenuOpen(false);
                     }}
-                    className={`flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs transition-colors ${
-                      p.id === activeProfile.id
-                        ? 'bg-[#3a2138] text-[#fff3e8] font-bold border border-[#ff7a3d]/40'
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${
+                      isSelected
+                        ? 'bg-[#3a2138] text-[#fff3e8] border border-[#ff7a3d]/40'
                         : 'text-[#cda3ae] hover:bg-[#2e1a30] hover:text-[#fff3e8]'
                     }`}
                   >
-                    <div className="text-left">
-                      <div className="truncate font-bold font-sans-ui">{p.name}</div>
-                      <div className="text-[10px] font-mono text-[#8a6577]">
-                        {p.loader} {p.gameVersion} • {p.modCount} mods
-                      </div>
+                    <div className="flex flex-col">
+                      <span className="text-xs font-bold font-sans-ui">{p.name}</span>
+                      <span className="text-[9px] font-mono text-[#8a6577]">{p.loader} • {p.gameVersion}</span>
                     </div>
-                    {p.id === activeProfile.id && <Check className="h-4 w-4 text-[#ff7a3d]" />}
+                    {isSelected && <Check className="h-3.5 w-3.5 text-[#ff7a3d]" />}
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
           )}
         </div>
       </div>
 
-      {/* Right Controls & Player Nickname */}
-      <div className="flex items-center gap-2.5">
+      {/* Right: Lunar In-Game Menu, Skins Studio, Diagnostics, Audio, and Account Switcher */}
+      <div className="flex items-center gap-2">
+        {/* Built-in Lunar Client In-Game Menu Trigger */}
+        {onOpenLunarMenu && (
+          <button
+            onClick={() => {
+              soundFx.playClick();
+              onOpenLunarMenu();
+            }}
+            className="flex items-center gap-2 h-9 px-4 rounded-2xl bg-gradient-to-r from-[#ff7a3d]/30 via-[#ffb648]/25 to-[#ff7a3d]/30 hover:from-[#ff7a3d]/50 hover:to-[#ffb648]/50 border border-[#ff7a3d]/60 text-[#ffd166] hover:text-[#fff3e8] text-xs font-black font-sans-ui block-hover transition-all shadow-[0_0_15px_rgba(255,122,61,0.3)] animate-pulse"
+            title="Open Lunar In-Game Menu & Draggable HUD Studio (Right Shift in game)"
+          >
+            <Flame className="h-4 w-4 text-[#ff7a3d]" />
+            <span className="inline font-bold">Lunar In-Game Menu</span>
+          </button>
+        )}
+
+        {/* Skins & Cosmetics Studio */}
+        {onOpenSkins && (
+          <button
+            onClick={() => {
+              soundFx.playClick();
+              onOpenSkins();
+            }}
+            className="flex items-center gap-1.5 h-9 px-3 rounded-2xl bg-[#2e1a30] hover:bg-[#3a2138] border border-white/[0.08] text-[#cda3ae] hover:text-[#fff3e8] text-xs font-bold font-sans-ui block-hover transition-all"
+            title="Player Skins & Capes Studio"
+          >
+            <Shirt className="h-3.5 w-3.5 text-[#ff7a3d]" />
+            <span className="hidden md:inline">Skins</span>
+          </button>
+        )}
+
+        {/* Deep Diagnostics */}
+        {onOpenDeepDebug && (
+          <button
+            onClick={() => {
+              soundFx.playClick();
+              onOpenDeepDebug();
+            }}
+            className="flex items-center gap-1.5 h-9 px-3 rounded-2xl bg-[#2e1a30] hover:bg-[#3a2138] border border-[#ff7a3d]/30 text-[#ffb648] hover:text-[#ffd166] text-xs font-bold font-sans-ui block-hover transition-all"
+            title="Open Deep Debugger"
+          >
+            <Activity className="h-3.5 w-3.5 text-[#ff7a3d]" />
+            <span className="hidden lg:inline">Deep Debug</span>
+          </button>
+        )}
+
         {/* Audio Toggle Button */}
         <button
           onClick={() => {
@@ -154,100 +204,49 @@ export const TopBar = ({
           {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
         </button>
 
-        {/* Notification Bell */}
+        {/* Account Switcher Button (Offline & Microsoft) */}
         <button
-          className="relative h-9 w-9 rounded-2xl bg-[#2e1a30] border border-white/[0.08] flex items-center justify-center text-[#8a6577] hover:text-[#fff3e8] hover:border-[#ff7a3d]/30 block-hover transition-all"
-          title="Notifications"
+          onClick={() => {
+            soundFx.playClick();
+            if (onOpenAccountManager) onOpenAccountManager();
+          }}
+          className="flex items-center gap-2 pl-2 pr-3 py-1 bg-[#2e1a30] border border-white/[0.08] hover:border-[#ff7a3d]/50 rounded-2xl cursor-pointer block-hover transition-all text-left"
+          title="Manage and switch Minecraft accounts (Offline / Microsoft)"
         >
-          <Bell className="h-4 w-4" />
-          {unreadToastsCount > 0 && (
-            <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#ff7a3d] shadow-[0_0_8px_#ff7a3d]" />
-          )}
-        </button>
-
-        {/* Player Name Selector */}
-        <div className="relative">
-          <div
-            onClick={() => {
-              soundFx.playClick();
-              setIsAccountMenuOpen(!isAccountMenuOpen);
-              setIsProfileMenuOpen(false);
-            }}
-            className="flex items-center gap-2.5 pl-2 pr-3.5 py-1 bg-[#2e1a30] border border-white/[0.08] rounded-2xl cursor-pointer hover:border-[#ff7a3d]/40 block-hover transition-all"
-          >
-            <div className="relative">
-              <div 
-                className="h-7 w-7 rounded-xl flex items-center justify-center text-xs font-black text-[#170f1a] font-sans-ui"
-                style={{
-                  background: 'linear-gradient(135deg, #ffd166 0%, #ff9159 100%)',
-                }}
-              >
-                {playerName.charAt(0).toUpperCase()}
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#6bdb84] border-2 border-[#2e1a30]" />
-            </div>
-            <div className="hidden sm:block text-left">
-              <span className="text-xs font-bold text-[#fff3e8] block leading-none font-sans-ui">{playerName}</span>
-              <span className="text-[9px] text-[#8a6577] font-mono block leading-tight mt-0.5">Player</span>
-            </div>
-            <ChevronDown className="h-3 w-3 text-[#8a6577]" />
+          <div className="relative">
+            <img
+              src={avatarUrl}
+              alt={currentUsername}
+              className="h-7 w-7 rounded-xl bg-[#241528] border border-white/[0.1] object-cover"
+              onError={(e) => {
+                (e.target as HTMLElement).style.display = 'none';
+              }}
+            />
+            <span 
+              className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#2e1a30] ${
+                isMicrosoft ? 'bg-[#6bdb84]' : 'bg-[#ffb648]'
+              }`} 
+            />
           </div>
 
-          {isAccountMenuOpen && (
-            <div className="absolute right-0 top-12 w-64 rounded-[22px] glass-modal p-3.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100">
-              <div className="pb-2.5 mb-2 border-b border-white/[0.06]">
-                <span className="text-[8px] font-pixel text-[#ffb648] tracking-wider uppercase block">PLAYER NAME</span>
-                {isEditingName ? (
-                  <div className="flex items-center gap-1.5 mt-2">
-                    <input
-                      type="text"
-                      value={tempName}
-                      onChange={(e) => setTempName(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleSaveName();
-                      }}
-                      className="h-8 w-full px-2.5 rounded-xl bg-[#241528] border border-[#ff7a3d]/50 text-xs text-[#fff3e8] focus:outline-none"
-                      autoFocus
-                    />
-                    <button
-                      onClick={handleSaveName}
-                      className="h-8 px-3 rounded-xl bg-[#ff7a3d] text-[#170f1a] text-xs font-bold font-sans-ui block-hover"
-                    >
-                      Save
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between mt-1.5">
-                    <span className="text-sm font-bold text-[#fff3e8] font-sans-ui">{playerName}</span>
-                    <button
-                      onClick={() => {
-                        setTempName(playerName);
-                        setIsEditingName(true);
-                      }}
-                      className="p-1 rounded text-[#8a6577] hover:text-[#ff7a3d]"
-                      title="Edit name"
-                    >
-                      <Edit2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <button
-                  onClick={() => {
-                    setTempName(playerName);
-                    setIsEditingName(true);
-                  }}
-                  className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-xs text-[#cda3ae] hover:bg-[#241528] hover:text-[#fff3e8] transition-colors"
-                >
-                  <User className="h-3.5 w-3.5 text-[#ff7a3d]" />
-                  <span className="font-sans-ui">Change Nickname</span>
-                </button>
-              </div>
+          <div className="hidden sm:block">
+            <div className="flex items-center gap-1.5 leading-none">
+              <span className="text-xs font-black text-[#fff3e8] font-sans-ui max-w-[90px] truncate">
+                {currentUsername}
+              </span>
+              {isMicrosoft ? (
+                <ShieldCheck className="h-3 w-3 text-[#6bdb84]" />
+              ) : (
+                <Zap className="h-2.5 w-2.5 text-[#ffb648]" />
+              )}
             </div>
-          )}
-        </div>
+            <span className="text-[9px] font-mono text-[#8a6577] block leading-tight mt-0.5 uppercase tracking-tight">
+              {isMicrosoft ? 'Microsoft MSA' : 'Direct / Cracked'}
+            </span>
+          </div>
+
+          <ChevronDown className="h-3 w-3 text-[#8a6577]" />
+        </button>
       </div>
     </header>
   );

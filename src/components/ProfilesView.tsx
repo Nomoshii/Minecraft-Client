@@ -5,10 +5,11 @@ import {
   Trash2, 
   Check, 
   Play, 
-  Zap, 
-  Layers, 
-  Cpu, 
-  ShieldCheck 
+  Zap,
+  Shield,
+  Swords,
+  Flame,
+  Boxes
 } from 'lucide-react';
 import type { Profile } from '../types/launcher';
 import { soundFx } from '../utils/audio';
@@ -18,6 +19,7 @@ interface ProfilesViewProps {
   activeProfileId: string;
   onSelectProfile: (profile: Profile) => void;
   onOpenDownloader: () => void;
+  onOpenNewInstance?: () => void;
   onDeleteProfile: (id: string) => void;
   onLaunchProfile: (profile: Profile) => void;
 }
@@ -27,6 +29,7 @@ export const ProfilesView = ({
   activeProfileId,
   onSelectProfile,
   onOpenDownloader,
+  onOpenNewInstance,
   onDeleteProfile,
   onLaunchProfile,
 }: ProfilesViewProps) => {
@@ -59,21 +62,21 @@ export const ProfilesView = ({
     }
     if (profile.loader === 'Forge') {
       return (
-        <span className="inline-flex items-center gap-1 text-[8px] font-pixel px-2 py-0.5 rounded-md bg-[#ffb648]/15 text-[#ffb648] border border-[#ffb648]/30">
-          <Layers className="h-2.5 w-2.5" /> FORGE
+        <span className="inline-flex items-center gap-1 text-[8px] font-pixel px-2 py-0.5 rounded-md bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/30">
+          FORGE
         </span>
       );
     }
     if (profile.loader === 'NeoForge') {
       return (
-        <span className="inline-flex items-center gap-1 text-[8px] font-pixel px-2 py-0.5 rounded-md bg-[#cda3ae]/15 text-[#cda3ae] border border-[#cda3ae]/30">
-          <Cpu className="h-2.5 w-2.5" /> NEOFORGE
+        <span className="inline-flex items-center gap-1 text-[8px] font-pixel px-2 py-0.5 rounded-md bg-[#ff5757]/15 text-[#ff5757] border border-[#ff5757]/30">
+          NEOFORGE
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 text-[8px] font-pixel px-2 py-0.5 rounded-md bg-[#6bdb84]/15 text-[#6bdb84] border border-[#6bdb84]/30">
-        <ShieldCheck className="h-2.5 w-2.5" /> VANILLA
+      <span className="inline-flex items-center gap-1 text-[8px] font-pixel px-2 py-0.5 rounded-md bg-[#8a6577]/20 text-[#cda3ae] border border-white/[0.04]">
+        VANILLA
       </span>
     );
   };
@@ -85,53 +88,71 @@ export const ProfilesView = ({
         <div>
           <h2 className="text-base font-bold text-[#fff3e8] flex items-center gap-2 font-sans-ui">
             <Sparkles className="h-4 w-4 text-[#ff7a3d]" />
-            Minecraft Version & Profile Manager
+            Game Instances & Modpack Manager
           </h2>
           <p className="text-xs text-[#cda3ae] mt-1">
-            Install and manage any Minecraft version (1.21.1 down to 1.7.10) with Sodium, Forge, or OptiFine.
+            Create separate game instances with isolated mod folders, worlds, and configs like TLauncher.
           </p>
         </div>
 
-        <button
-          onClick={() => {
-            soundFx.playClick();
-            onOpenDownloader();
-          }}
-          className="flex items-center justify-center gap-2 h-10 px-5 rounded-2xl text-[#170f1a] font-bold text-xs block-hover transition-all font-sans-ui"
-          style={{
-            background: 'linear-gradient(135deg, #ffd166 0%, #ff9159 60%, #ff7a3d 100%)',
-          }}
-        >
-          <Download className="h-4 w-4" />
-          <span>Install New Version</span>
-        </button>
+        <div className="flex items-center gap-2.5">
+          {onOpenNewInstance && (
+            <button
+              onClick={() => {
+                soundFx.playClick();
+                onOpenNewInstance();
+              }}
+              className="flex items-center justify-center gap-2 h-10 px-4 rounded-2xl bg-[#241528] hover:bg-[#3a2138] border border-[#ff7a3d]/40 text-[#ffb648] hover:text-[#fff3e8] font-bold text-xs block-hover transition-all font-sans-ui"
+            >
+              <span>+ Create Instance</span>
+            </button>
+          )}
+
+          <button
+            onClick={() => {
+              soundFx.playClick();
+              onOpenDownloader();
+            }}
+            className="flex items-center justify-center gap-2 h-10 px-5 rounded-2xl text-[#170f1a] font-bold text-xs block-hover transition-all font-sans-ui"
+            style={{
+              background: 'linear-gradient(135deg, #ffd166 0%, #ff9159 60%, #ff7a3d 100%)',
+            }}
+          >
+            <Download className="h-4 w-4" />
+            <span>Install Version</span>
+          </button>
+        </div>
       </div>
 
       {/* Filter Chips */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {[
-          { id: 'all', label: 'All Installed' },
-          { id: 'sodium', label: '⚡ Sodium & Fabric' },
-          { id: 'optifine', label: '🛡️ OptiFine HD' },
-          { id: 'forge', label: '⚔️ Forge' },
-          { id: 'neoforge', label: '🚀 NeoForge' },
-          { id: 'vanilla', label: '🌿 Clean Vanilla' },
-        ].map((f) => (
-          <button
-            key={f.id}
-            onClick={() => {
-              soundFx.playClick();
-              setFilterLoader(f.id);
-            }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap block-hover transition-all ${
-              filterLoader === f.id
-                ? 'bg-[#3a2138] text-[#ffb648] border border-[#ff7a3d]/40 shadow-sm'
-                : 'text-[#8a6577] bg-[#2e1a30] border border-white/[0.04] hover:text-[#cda3ae]'
-            }`}
-          >
-            {f.label}
-          </button>
-        ))}
+          { id: 'all', label: 'All Installed', icon: null },
+          { id: 'sodium', label: 'Sodium & Fabric', icon: Zap },
+          { id: 'optifine', label: 'OptiFine HD', icon: Shield },
+          { id: 'forge', label: 'Forge', icon: Swords },
+          { id: 'neoforge', label: 'NeoForge', icon: Flame },
+          { id: 'vanilla', label: 'Clean Vanilla', icon: Boxes },
+        ].map((f) => {
+          const IconComp = f.icon;
+          return (
+            <button
+              key={f.id}
+              onClick={() => {
+                soundFx.playClick();
+                setFilterLoader(f.id);
+              }}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap block-hover transition-all ${
+                filterLoader === f.id
+                  ? 'bg-[#3a2138] text-[#ffb648] border border-[#ff7a3d]/40 shadow-sm'
+                  : 'text-[#8a6577] bg-[#2e1a30] border border-white/[0.04] hover:text-[#cda3ae]'
+              }`}
+            >
+              {IconComp && <IconComp className="w-3.5 h-3.5" />}
+              <span>{f.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Profiles Grid */}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Minus, Square, X } from 'lucide-react';
+import clinyesLogo from '../assets/clinyes-logo.png';
 import { soundFx } from '../utils/audio';
 
 interface TitleBarProps {
@@ -47,13 +48,12 @@ export const TitleBar = ({ activeProfileName = 'Fabric 1.21.1', onMinimize, onMa
     >
       {/* Left Logo */}
       <div className="flex items-center gap-2" style={{ WebkitAppRegion: 'no-drag' } as any}>
-        <div 
-          className="h-3 w-3 rounded-md shadow-sm"
-          style={{
-            background: 'linear-gradient(135deg, #ffd166 0%, #ff7a3d 100%)',
-          }}
+        <img 
+          src={clinyesLogo} 
+          alt="Clinyes Logo"
+          className="h-4 w-4 rounded-md object-cover border border-[#ff7a3d]/40"
         />
-        <span className="text-[11px] font-extrabold tracking-wide text-[#fff3e8] font-sans-ui">Clinyes</span>
+        <span className="text-[11px] font-extrabold tracking-wide text-[#fff3e8] font-sans-ui">Clinyes Client</span>
       </div>
 
       {/* Center Breadcrumb */}

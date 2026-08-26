@@ -1,15 +1,30 @@
 import { useState, useEffect, useRef } from 'react';
-import { Terminal, Search, Trash2, Copy, Check, ArrowDown } from 'lucide-react';
-import type { ConsoleLogEntry, LogLevel } from '../types/launcher';
+import { Terminal, Search, Trash2, Copy, Check, ArrowDown, Activity, AlertTriangle, Sparkles, Wrench } from 'lucide-react';
+import type { ConsoleLogEntry, LogLevel, GameExitData } from '../types/launcher';
 import { soundFx } from '../utils/audio';
 
 interface ConsoleLogsProps {
   logs: ConsoleLogEntry[];
+  lastExitError?: GameExitData | null;
   onClearLogs: () => void;
-  onShowToast: (title: string, msg: string, type: 'info' | 'success') => void;
+  onOpenDeepDebug?: () => void;
+  onAutoFixError?: () => void;
+  onShowToast: (title: string, msg: string, type: 'info' | 'success' | 'warning' | 'error') => void;
 }
 
-export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps) => {
+function stripAnsi(text: string): string {
+  // eslint-disable-next-line no-control-regex
+  return text.replace(/\x1B\[[0-9;]*[a-zA-Z]/g, '');
+}
+
+export const ConsoleLogs = ({
+  logs,
+  lastExitError,
+  onClearLogs,
+  onOpenDeepDebug,
+  onAutoFixError,
+  onShowToast,
+}: ConsoleLogsProps) => {
   const [filterLevel, setFilterLevel] = useState<string>('ALL');
   const [search, setSearch] = useState('');
   const [autoScroll, setAutoScroll] = useState(true);
@@ -17,9 +32,10 @@ export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps
   const logContainerRef = useRef<HTMLDivElement>(null);
 
   const filteredLogs = logs.filter((log) => {
+    const cleanMsg = stripAnsi(log.message);
     const matchesLevel = filterLevel === 'ALL' || log.level === filterLevel;
     const matchesSearch =
-      log.message.toLowerCase().includes(search.toLowerCase()) ||
+      cleanMsg.toLowerCase().includes(search.toLowerCase()) ||
       log.thread.toLowerCase().includes(search.toLowerCase());
     return matchesLevel && matchesSearch;
   });
@@ -33,7 +49,7 @@ export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps
   const handleCopyLogs = () => {
     soundFx.playClick();
     const text = logs
-      .map((l) => `[${l.timestamp}] [${l.thread}/${l.level}]: ${l.message}`)
+      .map((l) => `[${l.timestamp}] [${l.thread}/${l.level}]: ${stripAnsi(l.message)}`)
       .join('\n');
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -55,6 +71,8 @@ export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps
     }
   };
 
+  const hasErrors = logs.some(l => l.level === 'ERROR') || Boolean(lastExitError && !lastExitError.success);
+
   return (
     <div className="h-full flex flex-col rounded-[24px] bg-[#2e1a30] card-rim p-5 space-y-3.5 shadow-lg">
       {/* Top Header & Toolbar */}
@@ -65,10 +83,29 @@ export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps
           <span className="text-[9px] font-pixel px-2 py-0.5 rounded-full bg-[#241528] text-[#8a6577] border border-white/[0.06]">
             {logs.length} EVENTS
           </span>
+          {hasErrors && (
+            <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#ff5757]/20 text-[#ff5757] border border-[#ff5757]/30 flex items-center gap-1 font-bold">
+              <AlertTriangle className="h-3 w-3" /> Errors Detected
+            </span>
+          )}
         </div>
 
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2">
+          {onOpenDeepDebug && (
+            <button
+              onClick={() => {
+                soundFx.playClick();
+                onOpenDeepDebug();
+              }}
+              className="h-8 px-3 rounded-xl bg-[#ff7a3d]/15 hover:bg-[#ff7a3d]/25 border border-[#ff7a3d]/40 text-[#ffb648] text-xs flex items-center gap-1.5 font-bold transition-all"
+              title="Open Deep Debugger"
+            >
+              <Activity className="h-3.5 w-3.5 text-[#ff7a3d]" />
+              <span>Deep Diagnostics</span>
+            </button>
+          )}
+
           {/* Level Filter */}
           <div className="flex items-center gap-1 bg-[#241528] p-1 rounded-xl border border-white/[0.06]">
             {['ALL', 'INFO', 'WARN', 'ERROR', 'DEBUG'].map((lvl) => (
@@ -123,6 +160,50 @@ export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps
         </div>
       </div>
 
+      {/* Real-time Crash Diagnostic Banner */}
+      {lastExitError && !lastExitError.success && (
+        <div className="p-4 rounded-2xl bg-[#ff5757]/10 border border-[#ff5757]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in slide-in-from-top-2 duration-150">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-[#ff5757]" />
+              <span className="text-xs font-bold text-[#fff3e8] font-sans-ui">
+                Launch Blocked / Exit Crash Detected: {lastExitError.errorCategory || 'Exit Error'}
+              </span>
+            </div>
+            <p className="text-[11px] text-[#cda3ae]">
+              {lastExitError.suggestedFix || lastExitError.error || 'Check Java version or classpath libraries.'}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {onAutoFixError && (
+              <button
+                onClick={() => {
+                  soundFx.playClick();
+                  onAutoFixError();
+                }}
+                className="px-3 py-1.5 rounded-xl bg-[#ff7a3d] hover:bg-[#ff9159] text-[#170f1a] font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Auto-Fix & Switch to 1.21.3</span>
+              </button>
+            )}
+            {onOpenDeepDebug && (
+              <button
+                onClick={() => {
+                  soundFx.playClick();
+                  onOpenDeepDebug();
+                }}
+                className="px-3 py-1.5 rounded-xl bg-[#241528] hover:bg-[#3a2138] border border-white/[0.08] text-xs font-bold text-[#fff3e8] flex items-center gap-1.5 transition-all"
+              >
+                <Wrench className="h-3.5 w-3.5 text-[#ff7a3d]" />
+                <span>Analyze</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Log Output Stream Box */}
       <div
         ref={logContainerRef}
@@ -136,7 +217,7 @@ export const ConsoleLogs = ({ logs, onClearLogs, onShowToast }: ConsoleLogsProps
               <span className="text-[#8a6577] flex-shrink-0">[{log.timestamp}]</span>
               <span className="text-[#cda3ae] flex-shrink-0">[{log.thread}/</span>
               <span className={`${getLevelColor(log.level)} flex-shrink-0`}>{log.level}]:</span>
-              <span className="text-[#fff3e8] break-all">{log.message}</span>
+              <span className="text-[#fff3e8] break-all">{stripAnsi(log.message)}</span>
             </div>
           ))
         )}

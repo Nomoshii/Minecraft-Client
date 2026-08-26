@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   X, 
   Sliders, 
@@ -8,9 +8,10 @@ import {
   RefreshCw, 
   Zap,
   Sparkles,
-  ArrowUpCircle
+  ArrowUpCircle,
+  CheckCircle2
 } from 'lucide-react';
-import type { LauncherSettings } from '../types/launcher';
+import type { LauncherSettings, JavaRuntimeInfo } from '../types/launcher';
 import { soundFx } from '../utils/audio';
 
 interface SettingsDrawerProps {
@@ -18,7 +19,7 @@ interface SettingsDrawerProps {
   onClose: () => void;
   settings: LauncherSettings;
   onSaveSettings: (newSettings: LauncherSettings) => void;
-  onShowToast: (title: string, msg: string, type: 'info' | 'success') => void;
+  onShowToast: (title: string, msg: string, type: 'info' | 'success' | 'warning' | 'error') => void;
   onCheckForUpdates: () => void;
   onSimulateNewRelease: () => void;
 }
@@ -35,6 +36,20 @@ export const SettingsDrawer = ({
   const [formData, setFormData] = useState<LauncherSettings>(settings);
   const [activeTab, setActiveTab] = useState<'java' | 'graphics' | 'general' | 'updates'>('java');
   const [isCheckingUpdates, setIsCheckingUpdates] = useState(false);
+  const [isDetectingJava, setIsDetectingJava] = useState(false);
+  const [detectedRuntimes, setDetectedRuntimes] = useState<JavaRuntimeInfo[]>([]);
+
+  useEffect(() => {
+    setFormData(settings);
+  }, [settings, isOpen]);
+
+  useEffect(() => {
+    if (isOpen && window.electronAPI) {
+      window.electronAPI.detectJava().then((list) => {
+        if (list) setDetectedRuntimes(list);
+      }).catch(() => {});
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -49,6 +64,31 @@ export const SettingsDrawer = ({
     soundFx.playClick();
     setFormData({ ...formData, jvmArgs: flags });
     onShowToast('Preset Applied', `Loaded ${presetName} flags.`, 'info');
+  };
+
+  const handleDetectJavaClick = async () => {
+    soundFx.playClick();
+    setIsDetectingJava(true);
+    if (window.electronAPI) {
+      try {
+        const runtimes = await window.electronAPI.detectJava();
+        setIsDetectingJava(false);
+        if (runtimes && runtimes.length > 0) {
+          setDetectedRuntimes(runtimes);
+          const preferred = runtimes[0];
+          setFormData((prev) => ({ ...prev, javaPath: preferred.path }));
+          onShowToast('Java Detected', `Selected ${preferred.version} (${preferred.isJavaw ? 'javaw.exe' : 'java.exe'})`, 'success');
+        } else {
+          onShowToast('Java Scanner', 'No standard Java installs found. Please specify manually.', 'warning');
+        }
+      } catch (err: any) {
+        setIsDetectingJava(false);
+        onShowToast('Detection Error', err.message || 'Failed to detect Java', 'error');
+      }
+    } else {
+      setIsDetectingJava(false);
+      onShowToast('Auto-Detected Java', 'Web preview environment: Java simulated.', 'info');
+    }
   };
 
   const handleCheckUpdatesClick = () => {
@@ -219,27 +259,64 @@ export const SettingsDrawer = ({
                 </div>
 
                 {/* Java Executable Path */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#fff3e8] font-sans-ui">Java Executable</label>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-semibold text-[#fff3e8] font-sans-ui">Java Executable</label>
+                    <span className="text-[10px] text-[#8a6577]">Auto-select or custom path</span>
+                  </div>
                   <div className="flex gap-2">
                     <input
                       type="text"
+                      placeholder="Leave empty for auto-detection or specify full java.exe path"
                       value={formData.javaPath}
                       onChange={(e) => setFormData({ ...formData, javaPath: e.target.value })}
                       className="flex-1 h-8 px-3 text-[11px] font-mono bg-[#2e1a30] border border-white/[0.06] rounded-xl text-[#cda3ae] focus:outline-none truncate"
                     />
                     <button
                       type="button"
-                      onClick={() => {
-                        soundFx.playClick();
-                        onShowToast('Auto-Detected Java', 'Found default system Java.', 'info');
-                      }}
+                      onClick={handleDetectJavaClick}
+                      disabled={isDetectingJava}
                       className="px-3 h-8 rounded-xl bg-[#2e1a30] hover:bg-[#3a2138] text-xs text-[#fff3e8] font-medium flex items-center gap-1.5 transition-colors font-sans-ui"
                     >
-                      <RefreshCw className="h-3 w-3 text-[#ff7a3d]" />
-                      <span>Detect</span>
+                      <RefreshCw className={`h-3 w-3 text-[#ff7a3d] ${isDetectingJava ? 'animate-spin' : ''}`} />
+                      <span>{isDetectingJava ? 'Scanning...' : 'Detect'}</span>
                     </button>
                   </div>
+
+                  {/* Discovered Runtimes Chips */}
+                  {detectedRuntimes.length > 0 && (
+                    <div className="space-y-1.5 pt-1">
+                      <span className="text-[10px] text-[#8a6577] font-sans-ui block">Installed Java Runtimes:</span>
+                      <div className="space-y-1 max-h-32 overflow-y-auto pr-1">
+                        {detectedRuntimes.map((rt, idx) => {
+                          const isSelected = formData.javaPath === rt.path || (!formData.javaPath && idx === 0);
+                          return (
+                            <button
+                              key={rt.path + idx}
+                              type="button"
+                              onClick={() => {
+                                soundFx.playClick();
+                                setFormData({ ...formData, javaPath: rt.path });
+                                onShowToast('Java Selected', `Active Java: ${rt.version}`, 'info');
+                              }}
+                              className={`w-full text-left p-2 rounded-xl text-[11px] font-mono flex items-center justify-between transition-all ${
+                                isSelected
+                                  ? 'bg-[#3a2138] text-[#ffb648] border border-[#ff7a3d]/40'
+                                  : 'bg-[#241528] text-[#cda3ae] hover:bg-[#2e1a30] border border-white/[0.04]'
+                              }`}
+                            >
+                              <div className="truncate mr-2">
+                                <span className="font-bold text-[#fff3e8] mr-1.5">Java {rt.majorVersion}</span>
+                                <span className="text-[10px] text-[#8a6577]">({rt.version})</span>
+                                <span className="text-[9px] text-[#8a6577] block truncate">{rt.path}</span>
+                              </div>
+                              {isSelected && <CheckCircle2 className="h-3.5 w-3.5 text-[#ff7a3d] flex-shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

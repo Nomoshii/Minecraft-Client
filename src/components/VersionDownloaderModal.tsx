@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Download, 
   Sparkles, 
@@ -7,9 +7,10 @@ import {
   Cpu, 
   ShieldCheck,
   Zap,
+  HardDrive
 } from 'lucide-react';
 import { MINECRAFT_VERSION_CATALOG } from '../data/versionsData';
-import type { LoaderType, Profile } from '../types/launcher';
+import type { LoaderType, Profile, InstalledVersionInfo } from '../types/launcher';
 import { soundFx } from '../utils/audio';
 
 interface VersionDownloaderModalProps {
@@ -23,16 +24,31 @@ export const VersionDownloaderModal = ({
   onClose,
   onInstallVersion,
 }: VersionDownloaderModalProps) => {
-  const [selectedVersion, setSelectedVersion] = useState<string>('1.21.1');
+  const [selectedVersion, setSelectedVersion] = useState<string>('1.21.3');
   const [selectedLoader, setSelectedLoader] = useState<LoaderType>('Fabric');
-  const [profileName, setProfileName] = useState<string>('Fabric 1.21.1');
+  const [profileName, setProfileName] = useState<string>('Fabric 1.21.3');
   const [includeSodium, setIncludeSodium] = useState<boolean>(true);
   const [includeOptifine, setIncludeOptifine] = useState<boolean>(false);
   const [ramAllocation, setRamAllocation] = useState<number>(6);
+  const [localVersions, setLocalVersions] = useState<InstalledVersionInfo[]>([]);
+
+  useEffect(() => {
+    if (isOpen && window.electronAPI) {
+      window.electronAPI.getInstalledVersions().then((list) => {
+        if (list) setLocalVersions(list);
+      }).catch(() => {});
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const currentVersionData = MINECRAFT_VERSION_CATALOG.find((v) => v.version === selectedVersion) || MINECRAFT_VERSION_CATALOG[0];
+  const currentVersionData = MINECRAFT_VERSION_CATALOG.find((v) => v.version === selectedVersion) || {
+    id: selectedVersion,
+    version: selectedVersion,
+    type: 'release',
+    releaseDate: 'Local Version',
+    supportedLoaders: ['Fabric', 'Forge', 'Vanilla'] as LoaderType[],
+  };
 
   const handleSelectVersion = (version: string) => {
     soundFx.playClick();
@@ -74,7 +90,7 @@ export const VersionDownloaderModal = ({
       gameVersion: selectedVersion,
       loader: selectedLoader,
       loaderVersion: selectedLoader === 'Fabric' ? '0.15.11' : selectedLoader === 'Forge' ? '47.2.0' : 'Latest',
-      lastPlayed: 'Never',
+      lastPlayed: 'Just Created',
       modCount: includeSodium ? 9 : selectedLoader === 'Vanilla' ? 0 : 4,
       ramGb: ramAllocation,
       hasSodium: includeSodium,
@@ -84,6 +100,10 @@ export const VersionDownloaderModal = ({
     onInstallVersion(newProfile);
     onClose();
   };
+
+  // Combine catalog and any custom local versions installed on PC
+  const catalogVersions = MINECRAFT_VERSION_CATALOG.map(v => v.version);
+  const extraLocal = localVersions.filter(lv => !catalogVersions.includes(lv.id));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -122,33 +142,70 @@ export const VersionDownloaderModal = ({
         <div className="py-5 space-y-5 max-h-[60vh] overflow-y-auto pr-1">
           {/* Step 1: Version Selector Grid */}
           <div>
-            <label className="text-xs font-semibold text-[#fff3e8] block mb-2 font-sans-ui">
-              1. Choose Minecraft Version
-            </label>
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-xs font-semibold text-[#fff3e8] font-sans-ui">
+                1. Choose Minecraft Version
+              </label>
+              {localVersions.length > 0 && (
+                <span className="text-[10px] text-[#ffb648] font-mono flex items-center gap-1">
+                  <HardDrive className="h-3 w-3" /> {localVersions.length} local installations found
+                </span>
+              )}
+            </div>
+
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-              {MINECRAFT_VERSION_CATALOG.map((item) => (
+              {/* Local Extra Versions */}
+              {extraLocal.map((item) => (
                 <button
-                  key={item.version}
-                  onClick={() => handleSelectVersion(item.version)}
+                  key={item.id}
+                  onClick={() => handleSelectVersion(item.id)}
                   className={`p-3 rounded-2xl border text-left block-hover transition-all ${
-                    selectedVersion === item.version
+                    selectedVersion === item.id
                       ? 'bg-[#3a2138] border-[#ff7a3d]/60 shadow-sm'
                       : 'bg-[#241528] border-white/[0.06] hover:border-white/[0.16]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-pixel text-[9px] font-bold text-[#fff3e8]">
-                      {item.version}
+                    <span className="font-pixel text-[9px] font-bold text-[#fff3e8] truncate">
+                      {item.id}
                     </span>
-                    {selectedVersion === item.version && (
-                      <Check className="h-3.5 w-3.5 text-[#ff7a3d]" />
+                    {selectedVersion === item.id && (
+                      <Check className="h-3.5 w-3.5 text-[#ff7a3d] flex-shrink-0" />
                     )}
                   </div>
-                  <span className="text-[10px] text-[#8a6577] block mt-1 font-mono">
-                    {item.releaseDate}
+                  <span className="text-[9px] text-[#6bdb84] block mt-1 font-mono">
+                    Local Install
                   </span>
                 </button>
               ))}
+
+              {/* Standard Catalog */}
+              {MINECRAFT_VERSION_CATALOG.map((item) => {
+                const isLocallyInstalled = localVersions.some(lv => lv.id === item.version);
+                return (
+                  <button
+                    key={item.version}
+                    onClick={() => handleSelectVersion(item.version)}
+                    className={`p-3 rounded-2xl border text-left block-hover transition-all ${
+                      selectedVersion === item.version
+                        ? 'bg-[#3a2138] border-[#ff7a3d]/60 shadow-sm'
+                        : 'bg-[#241528] border-white/[0.06] hover:border-white/[0.16]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-pixel text-[9px] font-bold text-[#fff3e8]">
+                        {item.version}
+                      </span>
+                      {selectedVersion === item.version && (
+                        <Check className="h-3.5 w-3.5 text-[#ff7a3d]" />
+                      )}
+                    </div>
+                    <span className={`text-[10px] block mt-1 font-mono ${isLocallyInstalled ? 'text-[#6bdb84]' : 'text-[#8a6577]'}`}>
+                      {isLocallyInstalled ? 'Installed' : item.releaseDate}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

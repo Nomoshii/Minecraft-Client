@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "dev:electron": "electron .",
+    "start": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron .\"",
     "build": "tsc -b && vite build",
     "build:exe": "npm run build && electron-packager . Clinyes --platform=win32 --arch=x64 --out=release --overwrite --prune=true",
     "lint": "oxlint",

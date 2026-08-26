@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "clinyes-menu",
+  "version": "1.0.0",
+  "name": "Clinyes In-Game Client Menu",
+  "description": "Seamless Windowed ClickGUI for Fabric 1.21.3",
+  "authors": [
+    "Clinyes Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Nomoshii/Minecraft-Client"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.clinyes.client.ClinyesModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21.0 <=1.21.5",
+    "fabric-api": "*"
+  }
+}
